@@ -1,106 +1,167 @@
-# repeatscan
 
-**Find the questions that keep coming back, and revise what matters most.**
+# RepeatScan
 
-repeatscan is an AI skill for students. Upload past exam papers for any subject, and it finds the concepts that repeat across years, ranks them by how likely they are to appear again, and produces a practice paper built around them, with answers.
+Find the questions that keep coming back, and revise what matters most.
 
-## What you get
+RepeatScan is an AI skill that analyzes previous examination papers, identifies recurring concepts, ranks revision priorities, and generates a practice paper with answers.
 
-1. **A ranked revision list.** Each topic shows the years it appeared, the marks it carried, and whether it showed up in the most recent paper.
-2. **A practice paper.** It follows the format of your uploaded papers: the same sections, marks, and time limit, with fresh wording.
-3. **Answers.** Placed after the practice paper, so you can attempt it first.
+Instead of revising everything blindly, understand what has appeared repeatedly and where your attention should go.
+
+## What it does
+
+- **Recurring topic detection** — identifies concepts that appear across multiple examination years, even when questions use different wording.
+- **Smart ranking** — ranks concepts using frequency, marks, and recency.
+- **Evidence-based insights** — shows the years, question references, and marks supporting each topic.
+- **Practice paper generation** — creates fresh questions following the structure and difficulty of uploaded papers.
+- **Answer generation** — provides answers and explanations after the practice paper.
+- **Uncertainty handling** — flags unreadable questions and avoids presenting predictions as guarantees.
 
 ## How it works
 
-1. Upload two or more past papers, with answer keys if you have them. PDFs, photos, scans, and screenshots all work. For photos, keep the page flat and well lit, and send one page at a time. repeatscan will tell you which questions it could not read.
-2. repeatscan reads each paper and groups questions that test the same concept, even when the wording differs.
-3. It scores each group by how often it appears, how many marks it carries, and whether it appeared recently.
-4. It writes your revision list, practice paper, and answers.
+1. Upload previous examination papers.
+2. RepeatScan extracts questions, years, sections, and marks.
+3. Related questions are grouped by their underlying concepts.
+4. Each concept receives a score based on frequency, marks, and recency.
+5. The highest-ranked concepts become revision priorities.
+6. A fresh practice paper and its answers are generated.
+
+## Analysis levels
+
+| Level | Output |
+|---|---|
+| Quick | Top 5 revision priorities |
+| Standard | Full analysis, practice paper, and answers |
+| Deep | Detailed score breakdown, syllabus coverage, and harder practice paper |
 
 ## Installation
 
-repeatscan is a folder with `SKILL.md` at its top level. Install it in the AI you use.
+Clone the repository:
 
-### Claude Code
-
-Install for all your projects:
-
-```bash
-git clone https://github.com/c0ldstart/repeatscan.git ~/.claude/skills/repeatscan
-```
-
-Or for a single project, run this from the project's folder:
-
-```bash
-mkdir -p .claude/skills
-git clone https://github.com/c0ldstart/repeatscan.git .claude/skills/repeatscan
-```
-
-Start a new Claude Code session so it picks up the skill.
-
-### Claude (claude.ai or the Claude app)
-
-Claude's skill upload needs a zip with `SKILL.md` at the top level:
-
-```bash
+\`\`\`bash
 git clone https://github.com/c0ldstart/repeatscan.git
 cd repeatscan
-zip -r ../repeatscan.zip . -x ".git/*"
-```
+\`\`\`
 
-Then go to Settings, open Skills, and upload `repeatscan.zip`.
+Run the installer:
 
-### Other AI tools
+\`\`\`bash
+bash install.sh
+\`\`\`
 
-Many agent tools read the same folder-based skill format. Check that tool's documentation for where it looks for skills, then clone or copy the `repeatscan/` folder there.
+The installer copies the skill into:
 
-### Check that it works
+- Claude Code: \`~/.claude/skills/repeatscan\`
+- Codex: \`~/.agents/skills/repeatscan\`
 
-Upload two or three past papers and ask for a revision list. The output should follow `examples/sample-output.md`. If it doesn't, confirm that `SKILL.md` is at the top of the folder and that its frontmatter has `name: repeatscan`.
+Start a new AI coding session after installation.
 
-### Updating
+### Manual installation
 
-For a Claude Code install, run `git pull` inside the `repeatscan` folder. For Claude, download and re-upload the zip after changes.
+You can also copy the skill manually.
 
-## What it will not do
+For Claude Code:
 
-- **It does not guarantee what will be on your exam.** It shows what has been asked before. Treat the ranking as guidance, not a promise.
-- **It does not invent a syllabus.** It only reports patterns found in the papers you upload.
-- **It will not reproduce full copyrighted papers.** It refers to questions by year and number.
+\`\`\`bash
+mkdir -p ~/.claude/skills/repeatscan
+cp -R skills/. ~/.claude/skills/repeatscan/
+\`\`\`
 
-## Getting good results
+For Codex:
 
-- Upload at least three years of papers for the same subject and board. Two years is weak evidence, and repeatscan will say so.
-- Upload the most recent papers you have, since recency is part of the ranking.
-- Keep papers from different boards separate. repeatscan groups them by board before comparing.
+\`\`\`bash
+mkdir -p ~/.agents/skills/repeatscan
+cp -R skills/. ~/.agents/skills/repeatscan/
+\`\`\`
 
-## Repository layout
+### Claude app and other platforms
 
-```
+For platforms that support uploaded Agent Skills, create a ZIP containing the skill directory's contents, with \`SKILL.md\` at the archive root.
+
+\`\`\`bash
+cd skills
+zip -r ../repeatscan.zip . -x "*/.DS_Store"
+\`\`\`
+
+Upload the ZIP through the platform's Skills settings.
+
+Platform support and installation requirements may vary.
+
+## Example workflow
+
+Upload three years of examination papers and ask:
+
+> Analyze these papers and identify the most frequently repeated concepts. Rank them by priority and generate a practice paper with answers.
+
+RepeatScan will provide:
+
+1. Revision priorities.
+2. Supporting years and question references.
+3. Marks and confidence labels.
+4. A practice examination.
+5. Answers and explanations.
+
+## Repository structure
+
+\`\`\`text
 repeatscan/
-├── SKILL.md                      # the instructions the AI follows
-├── README.md                     # this file
-├── install.sh                    # installs into Claude Code and Codex skill folders
-├── reference/
-│   ├── scoring.md                # ranking rules and confidence labels
-│   ├── grouping.md               # how to decide which questions are the same concept
-│   ├── levels.md                 # quick, standard, and deep levels
-│   ├── image-input.md            # reading papers sent as photos or scans
-│   └── board-formats.md          # handling different paper layouts
-├── examples/
-│   ├── sample-output.md          # full worked example
-│   └── weak-evidence-output.md   # example with only two years
-└── test/
-    ├── evaluation-checklist.md   # how to test predictions against real papers
-    ├── prediction-log.md         # template for recording each test run
-    ├── demo-run-results.md       # results of the demo run on fake papers
-    └── demo-papers/              # fake papers used for the demo run
-```
+├── skills/
+│   ├── SKILL.md
+│   ├── reference/
+│   │   ├── scoring.md
+│   │   ├── grouping.md
+│   │   ├── levels.md
+│   │   ├── image-input.md
+│   │   └── board-formats.md
+│   └── examples/
+│       ├── sample-output.md
+│       └── weak-evidence-output.md
+├── test/
+│   ├── evaluation-checklist.md
+│   ├── prediction-log.md
+│   ├── demo-run-results.md
+│   └── demo-papers/
+├── install.sh
+├── README.md
+└── LICENSE
+\`\`\`
 
-## Testing it
+## Testing
 
-Hold out the most recent year of papers, run repeatscan on the earlier years, and check how many of its top predictions appeared in the held-out year. The steps are in `test/evaluation-checklist.md`, and each run is recorded in `test/prediction-log.md`.
+Run the installer tests:
 
-## Status
+\`\`\`bash
+bash test/test_install.sh
+\`\`\`
 
-Early version. The scoring rules and guardrails are untested on real papers. Test results will be published here once they exist.
+For evaluating prediction quality, use the held-out-year methodology documented in:
+
+- \`test/evaluation-checklist.md\`
+- \`test/prediction-log.md\`
+
+Do not treat synthetic demonstration results as evidence of real-world prediction accuracy.
+
+## Important limitations
+
+- RepeatScan cannot guarantee what will appear in a future examination.
+- Rankings depend on the quality and coverage of uploaded papers.
+- Different examination boards should be analyzed separately.
+- Unreadable questions are flagged rather than silently guessed.
+- Predictions are evidence-based revision guidance, not certainty.
+
+## Project status
+
+RepeatScan is an early-stage project.
+
+The scoring methodology and guardrails require validation against real examination papers. Evaluation results will be published when sufficient testing has been completed.
+
+## Contributing
+
+Contributions, bug reports, suggestions, and improvements are welcome.
+
+Please read [CONTRIBUTING](CONTRIBUTING.md) before submitting changes.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
+\`\`\`
+
