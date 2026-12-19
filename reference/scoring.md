@@ -37,8 +37,20 @@ Apply these in order until the tie is broken:
 
 - **Sub-parts:** if a multi-part question has parts on different concepts, count each part as its own group member. Do not give the whole question's marks to one concept.
 - **Compulsory versus optional:** if a question is optional and students choose among options, count its marks at half weight, because a student may never have needed to answer it.
+- **Definition and recall questions:** a definition question counts fully toward a group only when the thing it asks about is one of the group's core ideas. For example, "State Ohm's law" counts fully toward an Ohm's law group. A question on related vocabulary in the same topic area, such as "Define resistance," goes under the group as a related item, counts at half weight, and is flagged as a borderline match in the output.
+- **Printed total versus question marks:** if a paper's printed total does not equal the sum of its question marks, use the question marks and tell the student about the mismatch.
 - **Answer-key-only information:** if answer keys are uploaded without question papers, do not create groups from them alone. Use them only to confirm marks or working for groups that already exist.
 - **Changed syllabus:** if a concept appears in older years but a clear syllabus change removed it, say so in the output and reduce its score by half. Do not invent the syllabus change. Only apply it when the student or the papers state it.
+
+## Confidence labels
+
+Give every ranked group a confidence label. It describes how strong the evidence is, not the chance the topic appears.
+
+- **High:** appeared in at least three years, including the most recent, with a score of 0.80 or more.
+- **Medium:** score between 0.50 and 0.80, or appeared in exactly two years.
+- **Low:** appeared once, or fewer than three years of papers were uploaded, or the group relies on questions that were only partly readable.
+
+If any supporting question was a borderline match or partly read from an image, lower the label by one step.
 
 ## Explaining a score to the student
 
