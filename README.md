@@ -2,9 +2,12 @@
   <img src="assets/repeatscan1.png" alt="logo" width="500">
 </p>
 
+<div align="center"<nobr><img src="https://img.shields.io/badge/MIT_License--4CAF50?style=plastic" /> <img src="https://img.shields.io/badge/Git_Repository--181717?style=plastic" /> <img src="https://img.shields.io/badge/Claude_Code--D97757?style=plastic" /> <img src="https://img.shields.io/badge/Codex--10A37F?style=plastic" /> <img src="https://img.shields.io/badge/Agentic_Skill--7C3AED?style=plastic" /></nobr></div>
+
+##
 <p align="center"><em>Find the questions that keep coming back, and revise what matters most.</em></p
 
-
+##
 
 RepeatScan is an AI skill that analyzes previous examination papers, identifies recurring concepts, ranks revision priorities, and generates a practice paper with answers.
 
