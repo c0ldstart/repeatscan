@@ -1,7 +1,11 @@
+<p align="center">
+  <img src="assets/repeatscan1.png" alt="logo" width="200">
+</p>
+<h1 align="center">RepeatScan</h1>
 
-# RepeatScan
+<p align="center"><em>Find the questions that keep coming back, and revise what matters most.</em></p
 
-Find the questions that keep coming back, and revise what matters most.
+
 
 RepeatScan is an AI skill that analyzes previous examination papers, identifies recurring concepts, ranks revision priorities, and generates a practice paper with answers.
 
