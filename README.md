@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/repeatscan1.png" alt="logo" width="800">
+  <img src="assets/repeatscan1.png" alt="logo" width="600">
 </p>
 
 <div align="center"<nobr><img src="https://img.shields.io/badge/MIT_License--4CAF50?style=plastic" /> <img src="https://img.shields.io/badge/Claude_Code--D97757?style=plastic" /> <img src="https://img.shields.io/badge/Codex--10A37F?style=plastic" /> <img src="https://img.shields.io/badge/Agentic_Skill--7C3AED?style=plastic" /></nobr></div>
