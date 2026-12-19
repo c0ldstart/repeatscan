@@ -1,65 +1,202 @@
+
 ---
 name: repeatscan
-description: Analyzes uploaded past exam papers to find questions and topics that repeat across years, then produces a ranked revision list and a practice paper built around them. Use when a student uploads past papers and wants to know what to revise or practice.
+description: Analyzes uploaded past examination papers to identify recurring questions and concepts, rank revision priorities, and generate evidence-based practice papers with answers. Use when students upload previous exam papers and want to understand what to revise.
 ---
 
-# repeatscan
+# RepeatScan
 
 ## Goal
 
-Given one or more past exam papers, find the concepts that recur, rank them by how likely they are to appear again, and produce:
-1. A ranked revision list with supporting years.
-2. A practice paper in the same format as the uploaded papers.
-3. Answers to the practice paper, placed after it.
+Analyze past examination papers to identify recurring concepts, rank revision priorities, and generate a fresh practice paper.
 
-## Levels
+Produce:
 
-The student chooses a level. If they don't say, use **standard**. Full rules for each level are in `reference/levels.md`.
+1. A ranked revision list with supporting evidence.
+2. A practice paper following the uploaded papers' format.
+3. Answers and explanations after the practice paper.
 
-- **Quick:** a top-5 revision list with years and marks. No practice paper.
-- **Standard:** the full output: revision list, practice paper, and answers.
-- **Deep:** everything in standard, plus a per-group score breakdown, a coverage map of the syllabus, and a second practice paper at a harder difficulty.
+## Analysis Levels
 
-Level changes how much you produce, not how carefully you check. The guardrails apply at every level.
+Use standard if the student does not specify a level.
+
+- **Quick:** Top 5 revision priorities, supporting years, and marks.
+- **Standard:** Complete analysis, practice paper, and answers.
+- **Deep:** Standard output plus detailed scoring breakdown, syllabus coverage, and a harder second practice paper.
+
+All levels must follow the same accuracy and evidence requirements.
+
+See `reference/levels.md`.
 
 ## Inputs
 
-- Question papers, optionally with answer keys, as PDF, photo, scan, screenshot, or text. For photos and scans, follow `reference/image-input.md`: transcribe first, rate how readable each question is, and never guess unclear numbers or words.
-- Detect the subject and board from the papers. Ask the student only if they are unclear or the papers mix several subjects.
-- If papers from different boards are uploaded, group them by board and analyze each group separately. See `reference/board-formats.md`.
+Accept:
+
+- PDF examination papers.
+- Scanned documents.
+- Photographs and screenshots.
+- Extracted question text.
+- Optional answer keys.
+
+Detect the subject, examination board, and years from the uploaded papers.
+
+Ask for clarification only when essential information is missing.
+
+Never combine papers from different examination boards into one ranking.
+
+Follow:
+
+- `reference/image-input.md`
+- `reference/board-formats.md`
 
 ## Procedure
 
-1. **Read every paper.** For each question, record: year, section, marks, and the question text.
-2. **Group by concept.** Cluster questions that test the same underlying idea, even when the wording differs. Give each group a representative concept in one plain sentence. Follow `reference/grouping.md`, and list borderline questions separately instead of forcing them into a group.
-3. **Score each group.** Use the formula and tie-breaking rules in `reference/scoring.md`. Frequency, marks, and recency all count, with frequency weighted most.
-4. **Rank the groups** by score and explain the ranking in one or two sentences per group, in plain words.
-5. **Check coverage.** Note any part of the syllabus visible in the papers that has no repeated questions, so the student knows what is less predictable.
-6. **Write the practice paper.** Follow the uploaded papers' section structure, marks, and question style. Draw on the top-ranked groups, but write fresh wording and vary the numbers. Do not copy questions verbatim.
-7. **Write the answers.** Give complete answers with brief working or justification. Place them after the practice paper.
-8. **Verify before sending.** Run this checklist and fix anything that fails:
-   - Every year and question number you cite exists in the papers you were given.
-   - Each group's marks are the sum of its supporting questions' marks, recomputed, not estimated.
-   - Each paper's printed total matches the sum of its question marks. If not, use the question marks and tell the student.
-   - Every ranked group has a confidence label from `reference/scoring.md`.
-   - No practice question copies the wording or numbers of an uploaded question.
-   - Every numerical answer in the practice paper was recomputed, and units are included.
-   - Any unclear, partly read, or unreadable question is disclosed, with its question number.
-   - The evidence level (weak, moderate, strong) is stated, and no prediction is worded as certain.
+### 1. Extract questions
 
-## Output format
+For every paper, record:
 
-1. **Revision priorities:** a numbered list. Each item gives the concept, its supporting years, its marks, and a confidence label (High, Medium, or Low).
-2. **Practice paper:** titled, with sections, marks, and time allowance matching the source papers.
-3. **Answers:** numbered to match the practice paper.
+- Examination year.
+- Subject and board.
+- Section.
+- Question number.
+- Question text.
+- Marks.
+- Whether the question is compulsory or optional.
+- Readability status.
 
-Use `examples/sample-output.md` as the format reference. If fewer than three years are uploaded, use `examples/weak-evidence-output.md` as the reference instead.
+Preserve the original question references.
+
+### 2. Group related concepts
+
+Group questions by the underlying concept they test, not just matching words.
+
+Each group must have:
+
+- A clear representative concept.
+- Supporting question references.
+- Supporting years.
+- Marks.
+- Any borderline matches.
+
+Do not force unrelated questions into the same group.
+
+See `reference/grouping.md`.
+
+### 3. Calculate scores
+
+Use the scoring methodology in `reference/scoring.md`.
+
+Calculate:
+
+- Frequency.
+- Marks contribution.
+- Recency.
+- Combined score.
+- Confidence label.
+
+Show the reason behind every ranking.
+
+Never invent missing marks or examination years.
+
+### 4. Rank revision priorities
+
+Sort groups by combined score.
+
+Apply the documented tie-breaking rules.
+
+For each group, explain:
+
+- Why it ranked there.
+- How frequently it appeared.
+- How many marks it carried.
+- Whether it appeared in the latest paper.
+- Which original questions support the finding.
+
+### 5. Check syllabus coverage
+
+Identify syllabus areas visible in the uploaded papers that have little or no repetition.
+
+Do not imply that an unobserved topic is unimportant.
+
+Only claim syllabus changes when supported by the student or uploaded material.
+
+### 6. Generate a practice paper
+
+Follow the source papers':
+
+- Section structure.
+- Marks distribution.
+- Question style.
+- Difficulty.
+- Time allowance.
+
+Write new questions based on the recurring concepts.
+
+Do not copy source questions verbatim or simply change a few words or numbers.
+
+### 7. Generate answers
+
+Place answers after the complete practice paper.
+
+Include:
+
+- Final answers.
+- Working steps.
+- Explanations.
+- Units where applicable.
+
+Recalculate numerical answers independently.
+
+### 8. Verify the output
+
+Before responding, verify:
+
+- Every cited year exists.
+- Every question reference exists.
+- Marks are recalculated from the extracted questions.
+- Optional questions are handled correctly.
+- Confidence labels follow the scoring rules.
+- No practice question reproduces an uploaded question.
+- Numerical answers are checked.
+- Unreadable questions are disclosed.
+- Evidence limitations are explained.
+- Predictions are never presented as guarantees.
+
+## Output Format
+
+### 1. Revision priorities
+
+A ranked list containing:
+
+- Concept.
+- Supporting years.
+- Original question references.
+- Total marks.
+- Confidence label.
+- Short explanation.
+
+### 2. Practice paper
+
+Include title, sections, marks, and time allowance.
+
+### 3. Answers
+
+Provide numbered answers matching the practice paper.
+
+### 4. Evidence limitations
+
+Disclose missing years, unreadable questions, incomplete syllabus coverage, and other relevant limitations.
+
+Use the examples in `examples/` as formatting references.
 
 ## Guardrails
 
-- If fewer than three years of papers are uploaded, say that the patterns are weak evidence.
-- Never present predictions as certain. Use wording like "appeared in 4 of 5 years," not "will appear."
-- Do not reproduce full questions from copyrighted papers in the output. Refer to them by year and question number, and write new questions for the practice paper.
-- If a question is ambiguous or unreadable, state the assumption you made instead of guessing silently. Flag extraction problems as listed in `reference/board-formats.md`.
-- When two groups tie, follow the tie-breaking order in `reference/scoring.md`.
-- Do not claim a syllabus change unless the student or the papers state it.
+- Fewer than three examination years means weak evidence.
+- Never guarantee future examination questions.
+- Use phrases such as "appeared in 4 of 5 years."
+- Never silently guess unreadable content.
+- Do not reproduce full copyrighted examination questions.
+- Keep different boards separate.
+- Do not invent syllabus changes.
+- Explain confidence as evidence strength, not probability.
+- If evidence is insufficient, say so clearly.
