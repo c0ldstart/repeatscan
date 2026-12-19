@@ -1,7 +1,6 @@
 <p align="center">
-  <img src="assets/repeatscan1.png" alt="logo" width="200">
+  <img src="assets/repeatscan1.png" alt="logo" width="500">
 </p>
-<h1 align="center">RepeatScan</h1>
 
 <p align="center"><em>Find the questions that keep coming back, and revise what matters most.</em></p
 
