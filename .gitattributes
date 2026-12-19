@@ -1,0 +1,6 @@
+# Keep shell scripts Unix-compatible
+*.sh text eol=lf
+
+# Normalize other text files
+*.py text eol=lf
+*.md text eol=lf
