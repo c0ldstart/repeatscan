@@ -157,7 +157,7 @@ Do not treat synthetic demonstration results as evidence of real-world predictio
 
 ## Project status
 
-RepeatScan is an early-stage project.
+RepeatScan is an early-stage/pre-testing project.
 
 The scoring methodology and guardrails require validation against real examination papers. Evaluation results will be published when sufficient testing has been completed.
 
