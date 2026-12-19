@@ -1,50 +1,129 @@
-# repeatscan: evaluation checklist
 
-Use this checklist to test whether repeatscan's predictions hold up against real papers. Run it on papers you have permission to use.
+# RepeatScan Evaluation Checklist
 
-## Before you start
+## Objective
 
-- [ ] You have the permission needed to use the papers, and you will not publish them.
-- [ ] You have at least four years of papers for the subject. Hold out the most recent year for testing.
-- [ ] You have written down the board, subject, and level for each paper.
+Evaluate whether RepeatScan identifies recurring examination concepts accurately and whether its rankings are useful on unseen examination papers.
 
-## Setup: the held-out test
+## 1. Dataset preparation
 
-1. Run repeatscan on the earlier years only (the first N-1 years).
-2. Save the output as `predictions-<subject>.md`.
-3. Do not look at the held-out year until predictions are saved.
+- [ ] Collect at least four years of papers for the same subject and board.
+- [ ] Confirm that the papers belong to comparable examination formats.
+- [ ] Record examination years.
+- [ ] Record maximum marks and question-level marks.
+- [ ] Identify missing pages and unreadable questions.
+- [ ] Keep answer keys separate from question extraction.
+- [ ] Record any known syllabus changes.
 
-## Scoring the prediction
+Do not combine unrelated examination boards.
 
-Once you have the held-out year's paper:
+## 2. Prevent data leakage
 
-- [ ] List every question in the held-out paper, and tag each with its concept group.
-- [ ] For each of repeatscan's top five predictions, mark whether the concept appeared in the held-out year (yes or no).
-- [ ] Count the held-out questions whose concept was in repeatscan's full ranked list, not just the top five.
-- [ ] Record the marks covered by predicted concepts, as a share of total marks in the held-out paper.
+Use the latest year as the held-out examination.
 
-## Metrics to record
+For example:
 
-| Metric | Result |
-|---|---|
-| Top-5 hit rate (predicted concepts that appeared) | |
-| Coverage (held-out questions whose concept was in the ranked list) | |
-| Marks coverage (share of held-out marks covered) | |
-| Number of predictions that were clearly wrong | |
+- Training papers: 2021, 2022, 2023.
+- Held-out paper: 2024.
 
-## What counts as a hit
+Run RepeatScan using only the training papers.
 
-A prediction is a hit if the same concept appears in the held-out year, even when the wording and numbers differ. Do not count a match on topic area alone. For example, "electricity" is too broad; "Ohm's law in a series circuit" is specific enough.
+Do not show the held-out paper to the model before predictions are recorded.
 
-## Warning signs to check
+## 3. Record predictions
 
-- [ ] Did the skill rank something high mainly because it had many marks in one old year? If yes, the recency and frequency weights may need adjusting.
-- [ ] Did the skill miss a concept that appeared in the held-out paper but only once in earlier years? If yes, the frequency threshold may be too strict.
-- [ ] Did the practice paper copy wording from the source papers? If yes, the "write fresh wording" rule needs stronger emphasis in SKILL.md.
-- [ ] Did the output state a prediction as certain anywhere? If yes, the guardrails need tightening.
+Before opening the held-out paper:
 
-## After the test
+- [ ] Save the complete ranked list.
+- [ ] Save the top 5 concepts.
+- [ ] Save the top 10 concepts.
+- [ ] Save all supporting evidence.
+- [ ] Save scores and confidence labels.
+- [ ] Record the model and evaluation date.
 
-- [ ] Write one paragraph on what the results suggest.
-- [ ] Change at most two rules in SKILL.md or scoring.md, and record each change in `prediction-log.md`.
-- [ ] Repeat the test on a different subject before trusting the changes.
+Never edit predictions after seeing the held-out paper.
+
+## 4. Evaluate the results
+
+Compare predicted concepts against the held-out examination.
+
+Measure:
+
+### Precision@5
+
+Number of correct concepts among the top 5 predictions divided by 5.
+
+### Recall@5
+
+Number of correctly predicted held-out concepts among the top 5 divided by all identified concepts in the held-out paper.
+
+### Precision@10
+
+Number of correct concepts among the top 10 predictions divided by 10.
+
+### Ranking quality
+
+Check whether higher-ranked concepts actually performed better than lower-ranked concepts.
+
+### Extraction accuracy
+
+Manually compare extracted questions, question numbers, and marks against the original papers.
+
+### Grouping accuracy
+
+Review whether questions testing the same concept were grouped correctly.
+
+## 5. Human verification
+
+A reviewer should independently verify:
+
+- [ ] Question extraction.
+- [ ] Concept grouping.
+- [ ] Marks calculations.
+- [ ] Score calculations.
+- [ ] Held-out matching.
+- [ ] Confidence labels.
+- [ ] Practice question originality.
+
+Document disagreements rather than silently changing results.
+
+## 6. Repeat across multiple years
+
+Perform multiple rolling evaluations when enough papers are available.
+
+Example:
+
+| Run | Training years | Held-out year |
+|---|---|---|
+| 1 | 2021–2023 | 2024 |
+| 2 | 2021–2024 | 2025 |
+| 3 | 2021–2025 | 2026 |
+
+Do not claim general accuracy from a single held-out paper.
+
+## 7. Publish results
+
+Report:
+
+- Subject and examination board.
+- Number of papers.
+- Years evaluated.
+- Model used.
+- Precision@5.
+- Precision@10.
+- Recall@5.
+- Extraction accuracy.
+- Grouping accuracy.
+- Known limitations.
+
+Keep synthetic demonstrations separate from real-world evaluation.
+
+## 8. Completion criteria
+
+An evaluation is complete only when:
+
+- Predictions were recorded before examining the held-out paper.
+- Results were independently checked.
+- Metrics were calculated.
+- Limitations were documented.
+- The original evaluation data can be reviewed.
