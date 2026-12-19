@@ -1,41 +1,72 @@
+
 #!/usr/bin/env bash
-# Installs repeatscan into every local AI agent that reads a skills folder.
-# Run from inside the cloned repo:  bash install.sh
+
+# RepeatScan installer
+# Run from the repository root: bash install.sh
 
 set -euo pipefail
 
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_SOURCE="$REPO_ROOT/skills"
 SKILL_NAME="repeatscan"
-SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [[ ! -f "$SRC_DIR/SKILL.md" ]]; then
-  echo "Error: SKILL.md not found in $SRC_DIR. Run this script from the repeatscan folder." >&2
-  exit 1
-fi
-
-# Local skill folders used by common agents.
 TARGETS=(
-  "$HOME/.claude/skills"   # Claude Code
-  "$HOME/.agents/skills"   # Codex and other Agent Skills tools
+  "$HOME/.claude/skills"
+  "$HOME/.agents/skills"
 )
 
-installed=0
+info() {
+  printf '[INFO] %s\n' "$1"
+}
 
-for base in "${TARGETS[@]}"; do
-  dest="$base/$SKILL_NAME"
+success() {
+  printf '[OK] %s\n' "$1"
+}
+
+error() {
+  printf '[ERROR] %s\n' "$1" >&2
+  exit 1
+}
+
+# Validate the actual skill location.
+[[ -d "$SKILL_SOURCE" ]] ||
+  error "Skill directory not found: $SKILL_SOURCE"
+
+[[ -f "$SKILL_SOURCE/SKILL.md" ]] ||
+  error "SKILL.md not found inside skills/"
+
+install_skill() {
+  local base="$1"
+  local destination="$base/$SKILL_NAME"
+
   mkdir -p "$base"
-  rm -rf "$dest"
-  # Copy everything except git metadata and this script.
-  mkdir -p "$dest"
-  (cd "$SRC_DIR" && tar --exclude=".git" --exclude="install.sh" -cf - .) | (cd "$dest" && tar -xf -)
-  echo "Installed to $dest"
-  installed=$((installed + 1))
-done
+  mkdir -p "$destination"
 
-echo ""
-echo "Installed $SKILL_NAME into $installed location(s)."
-echo "Start a new session in Claude Code or Codex so the skill loads."
-echo ""
-echo "Not covered by this script:"
-echo "  - claude.ai, the Claude app, ChatGPT, and the Gemini app: upload a zip of the"
-echo "    repeatscan folder (SKILL.md at the top level) in their Skills settings."
-echo "    To make the zip: cd .. && zip -r repeatscan.zip repeatscan -x 'repeatscan/.git/*'"
+  # Copy the skill, including references and examples.
+  cp -R "$SKILL_SOURCE/." "$destination/"
+
+  # Verify the installation.
+  [[ -f "$destination/SKILL.md" ]] ||
+    error "Installation verification failed: $destination"
+
+  success "Installed to $destination"
+}
+
+main() {
+  info "Installing RepeatScan..."
+
+  for target in "${TARGETS[@]}"; do
+    install_skill "$target"
+  done
+
+  echo
+  success "RepeatScan installation complete."
+  echo
+  echo "Supported destinations:"
+  echo "  - Claude Code: ~/.claude/skills/repeatscan"
+  echo "  - Codex:       ~/.agents/skills/repeatscan"
+  echo
+  echo "Start a new session to load the skill."
+}
+
+main "$@"
